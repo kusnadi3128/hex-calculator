@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Hex Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="calculator">
+        <div class="title-bar">
+            <h1>Retro Hex Calculator</h1>
+        </div>
+        <div class="menu-bar">
+            <button onclick="showSection('calc')" class="menu-btn active">Hex Calculation</button>
+            <button onclick="showSection('hex2dec')" class="menu-btn">Hex to Dec</button>
+            <button onclick="showSection('dec2hex')" class="menu-btn">Dec to Hex</button>
+        </div>
+        <!-- Section 0: Hexadecimal Calculation -->
+        <div id="calc" class="section active">
+            <div class="input-group">
+                <label for="num1">First Number:</label>
+                <input type="text" id="num1" placeholder="Enter number">
+                <select id="base1">
+                    <option value="hex">Hexadecimal</option>
+                    <option value="dec">Decimal</option>
+                    <option value="oct">Octal</option>
+                    <option value="bin">Binary</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="num2">Second Number:</label>
+                <input type="text" id="num2" placeholder="Enter number">
+                <select id="base2">
+                    <option value="hex">Hexadecimal</option>
+                    <option value="dec">Decimal</option>
+                    <option value="oct">Octal</option>
+                    <option value="bin">Binary</option>
+                </select>
+            </div>
+            <div class="operations">
+                <button onclick="calculate('+')">+</button>
+                <button onclick="calculate('-')">-</button>
+                <button onclick="calculate('*')">*</button>
+                <button onclick="calculate('/')">/</button>
+                <button onclick="calculate('&')">&</button>
+                <button onclick="calculate('|')">|</button>
+                <button onclick="calculate('^')">^</button>
+                <button onclick="calculate('~')">~</button>
+            </div>
+            <div class="result">
+                <h2>Result</h2>
+                <p><strong>Decimal:</strong> <span id="dec-result"></span></p>
+                <p><strong>Hexadecimal:</strong> <span id="hex-result"></span></p>
+                <p><strong>Octal:</strong> <span id="oct-result"></span></p>
+                <p><strong>Binary:</strong> <span id="bin-result"></span></p>
+            </div>
+        </div>
+        <!-- Section 1: Hex to Decimal -->
+        <div id="hex2dec" class="section">
+            <div class="input-group">
+                <label for="hex-input">Hexadecimal Value:</label>
+                <input type="text" id="hex-input" placeholder="Enter hex value">
+            </div>
+            <button onclick="convertHexToDec()">Convert</button>
+            <div class="result">
+                <h2>Result</h2>
+                <p><strong>Decimal:</strong> <span id="hex2dec-result"></span></p>
+            </div>
+        </div>
+        <!-- Section 2: Decimal to Hex -->
+        <div id="dec2hex" class="section">
+            <div class="input-group">
+                <label for="dec-input">Decimal Value:</label>
+                <input type="text" id="dec-input" placeholder="Enter decimal value">
+            </div>
+            <button onclick="convertDecToHex()">Convert</button>
+            <div class="result">
+                <h2>Result</h2>
+                <p><strong>Hexadecimal:</strong> <span id="dec2hex-result"></span></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
